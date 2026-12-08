@@ -254,13 +254,85 @@ textarea.in{width:100%;text-align:left;padding:8px;height:86px;resize:vertical}
 @media(max-width:640px){.pfkpis,.pfgrid{padding-left:14px;padding-right:14px}.pfdet,.pfempty,.pexp{margin-left:14px;margin-right:14px}.tab small{display:none}.pff,.pff.w2,.pff.w3,.pff.w4{width:100%}}
 .brand b{display:inline-flex;align-items:center;gap:7px;letter-spacing:-.3px}.wlogo{width:20px;height:20px;color:#111}
 @media(prefers-color-scheme:dark){.wlogo{color:#f4f4f5}}
+
+/* ---------- 손익 홈 (애플 히어로형) ---------- */
+body.aphome{--apbg:#fff;--apg:#f5f5f7;--aptx:#1d1d1f;--aptx2:#6e6e73;--aptx3:#86868b;--apbl:#0071e3;--apor:#b64400;--apln:#d2d2d7;--apneg:#d70015;--appos:#248a3d;background:var(--apbg)}
+@media(prefers-color-scheme:dark){body.aphome{--apbg:#000;--apg:#161617;--aptx:#f5f5f7;--aptx2:#a1a1a6;--aptx3:#86868b;--apbl:#2997ff;--apor:#ff9f45;--apln:#424245;--apneg:#ff6961;--appos:#30d158}}
+body.aphome .top{background:var(--apbg);border-bottom-color:transparent}
+body.aphome #app>.lg{display:none}
+.ap{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;color:var(--aptx);background:var(--apbg);padding:0;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.ap .pop{max-width:980px;margin:12px auto 0}
+.apch{display:flex;justify-content:center;gap:4px;padding:18px 16px 0}
+.apch button{border:0;background:none;font:inherit;font-size:13px;color:var(--aptx2);padding:6px 12px;border-radius:980px;cursor:pointer}
+.apch button:hover{color:var(--aptx)}.apch button.on{background:var(--apg);color:var(--aptx);font-weight:600}
+.apch sup{font-size:9px;color:var(--apor);margin-left:2px}
+.apwarn{text-align:center;font-size:13px;color:var(--apor);margin-top:8px}
+.aphero{text-align:center;padding:56px 24px 72px;max-width:1240px;margin:0 auto;background:var(--apbg)}
+.apey{font-size:19px;font-weight:600;color:var(--apor);letter-spacing:0}
+.aptitle{display:block;width:100%;border:0;background:transparent;text-align:center;font:inherit;font-size:clamp(36px,5.6vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1.08;color:var(--aptx);padding:6px 0 0;margin:0}
+.aptitle:focus{outline:none}.aptitle::placeholder{color:var(--aptx3)}
+.aptitle:hover{background:linear-gradient(transparent 92%,var(--apln) 92%)}
+.aplead{font-size:clamp(18px,2.1vw,28px);color:var(--aptx2);margin:14px auto 0;max-width:880px;line-height:1.3;font-weight:400}
+.apbtns{display:flex;gap:16px;justify-content:center;margin-top:30px}
+.apb{font:inherit;font-size:17px;padding:11px 22px;border-radius:980px;border:1px solid var(--apbl);background:transparent;color:var(--apbl);cursor:pointer;min-width:120px}
+.apb.pri{background:var(--apbl);color:#fff}.apb:hover{filter:brightness(1.08)}
+.appex{max-width:760px;margin:24px auto 0;text-align:left}
+.appex .pexp{margin:0;border-radius:18px}
+.apcols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:64px auto 0;max-width:1240px}
+.apcols.n1{--n:1;max-width:460px}.apcols.n2{--n:2;max-width:900px}.apcols.n3{--n:3}.apcols.n4{--n:4}.apcols.n5{--n:5}.apcols.n6{--n:6}
+.apcol{padding:18px 14px 22px;border-left:1px solid var(--apln);cursor:pointer;position:relative;border-radius:0}
+.apcol:first-child{border-left:0}
+.apcol:hover .apnum{color:var(--aptx)}
+.apcol.sel::after{content:"";position:absolute;left:50%;bottom:0;width:28px;height:3px;border-radius:3px;background:var(--apbl);transform:translateX(-50%)}
+.apcn{font-size:24px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apcn em{font-style:normal;font-size:12px;font-weight:600;color:var(--aptx2);border:1px solid var(--apln);border-radius:980px;padding:1px 8px;margin-left:8px;vertical-align:4px}
+.apcs{font-size:15px;color:var(--aptx2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apnum{font-size:clamp(40px,4.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:28px 0 16px;color:var(--aptx);font-variant-numeric:tabular-nums}
+.apnum small{font-size:.38em;font-weight:600;letter-spacing:0;margin-left:2px}
+.apnum.neg{color:var(--apneg)}
+.apl1{font-size:17px}.apl2{font-size:14px;color:var(--aptx2);margin-top:6px;min-height:1.2em}
+.apd{font-size:13px;margin-top:8px}.apd.pos{color:var(--appos)}.apd.neg{color:var(--apneg)}
+.apcols.n4 .apnum,.apcols.n5 .apnum,.apcols.n6 .apnum{font-size:clamp(30px,3.4vw,46px)}
+.apcols.n5 .apcn,.apcols.n6 .apcn{font-size:19px}
+.apcols.n5 .apl1,.apcols.n6 .apl1{font-size:14px}
+.apgray{background:var(--apg);padding:72px 24px 80px;text-align:center}
+.apgray h2{font-size:clamp(28px,3.4vw,48px);font-weight:700;letter-spacing:-.02em;margin:0 0 24px;color:var(--aptx)}
+.apseg{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;background:var(--apbg);border-radius:980px;padding:4px;gap:2px;margin-bottom:36px}
+.apseg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:980px;color:var(--aptx2);cursor:pointer;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apseg button{flex:0 1 auto;min-width:0}.apseg button.on{background:var(--aptx);color:var(--apbg);font-weight:600}
+.aptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1240px;margin:0 auto}
+.aptile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--apbg);border:0;border-radius:18px;padding:30px 30px 28px;font:inherit;color:var(--aptx);cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:236px}
+.aptile:hover{transform:scale(1.015);box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.aptile b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.aptile span{font-size:14px;color:var(--aptx2);margin-top:8px;line-height:1.4}
+.aptile strong{font-size:24px;font-weight:600;margin-top:auto;padding-top:28px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.aptile i{font-style:normal;color:var(--apbl);font-size:16px;margin-top:8px}
+.aptile:hover i{text-decoration:underline}
+.aplinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:30px}
+.aplinks button{border:0;background:none;font:inherit;font-size:15px;color:var(--apbl);cursor:pointer;padding:4px 0}
+.aplinks button:hover{text-decoration:underline}.aplinks button.neg{color:var(--apneg)}
+.apsave{max-width:1240px;margin:0 auto;padding:22px 24px 40px}
+.apsave .bxsave{margin:0;border-radius:14px;background:var(--apg);border:0}
+.apbg{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:30;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.apwrap{position:fixed;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none}
+.apsheet{pointer-events:auto;width:640px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;background:var(--pn);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden;font-family:inherit;letter-spacing:0;color:var(--tx)}
+.apshh{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--bd)}
+.apsht small{display:block;font-size:12px;color:var(--tx2)}.apsht b{font-size:20px}
+.apshr{margin-left:auto;font-size:13px;color:var(--tx2);text-align:right}.apshr b{color:var(--tx);font-size:15px}.apshr b.neg{color:var(--neg)}
+.apdone{border:0;background:#0071e3;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:8px 18px;border-radius:980px;cursor:pointer}
+.apshb{overflow:auto;padding:14px 22px 22px}
+.apsh .sx{display:none;border:0;margin:0}.apsh .sx>summary{display:none}
+.apsh[data-sec="a"] .sx[data-k$="_a"],.apsh[data-sec="b"] .sx[data-k$="_b"],.apsh[data-sec="c"] .sx[data-k$="_c"],.apsh[data-sec="d"] .sx[data-k$="_d"],.apsh[data-sec="e"] .sx[data-k$="_e"],.apsh[data-sec="f"] .sx[data-k$="_f"],.apsh[data-sec="g"] .sx[data-k$="_g"]{display:block}
+.apsh .sx>.bd{padding:0}
+@media(max-width:900px){.aptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.apcols.n4,.apcols.n5,.apcols.n6{--n:2;row-gap:8px}.apcols.n4 .apcol:nth-child(odd),.apcols.n5 .apcol:nth-child(odd),.apcols.n6 .apcol:nth-child(odd){border-left:0}}
+@media(max-width:620px){.aphero{padding:32px 16px 48px}.apcols{--n:1!important;margin-top:36px}.apcol{border-left:0;border-top:1px solid var(--apln)}.apcol:first-child{border-top:0}.aptiles{grid-template-columns:1fr}.aptile{min-height:0}.apgray{padding:48px 16px}.apbtns{flex-wrap:wrap}.apshh{flex-wrap:wrap}.apshr{order:3;width:100%;text-align:left;margin:0}.apwrap{padding:10px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-/*VERSION*/var APP_VERSION='1.0029.0',APP_UPDATED='2026-12-08 09:23';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
+/*VERSION*/var APP_VERSION='1.0030.0',APP_UPDATED='2026-12-08 10:19';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
 /*ENGINE_START*/
 // 손익 계산 엔진 (화면과 분리. test_engine.js가 이 구간만 꺼내 예시 값과 대조)
 var ROY_BASES=['판매가(VAT포함)','매출(VAT제외)','공급가','원가합계','구성품1원가'];
@@ -407,7 +479,7 @@ function perfCalc(p){
 
 // ---------- 상태 / 저장 ----------
 var KEY='plx_web_v5',V4KEY='plx_web_v4',V3KEY='plx_web_v3',MV=13;
-var ui={tab:'work',kakao:'',msg:'',open:{},vi:0};
+var ui={tab:'beta',kakao:'',msg:'',open:{},vi:0};
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function exSaved(){
@@ -564,6 +636,7 @@ var ICO={work:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M
  cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
  table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ home:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
  perf:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'};
 function svgI(k){return '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>'}
 function ib(a,e,l,x){return '<button class="ib" data-a="'+a+'" title="'+l+'"'+(x||'')+'>'+svgI(e)+'<span class="l">'+l+'</span></button>'}
@@ -838,6 +911,12 @@ function cmpTable2(os,ix){
  line('CM%'+(dm?' (공급가 대비)':''),function(o){return pc(o.cmr,1)});
  if(ix.some(function(i){return os[i].rep})){line('2회차~ 세트당 CM',function(o,i){return fmt(o.cm2)+'원'+dl(o.cm2-b.cm2,i,false)},'em');line('2회차~ CM%',function(o){return pc(o.cmr2,1)})}
  return h+'</tbody></table></div></div>'}
+function saveBar(cx){return '<div class="bxsave" title="기존 화면과 같은 데이터입니다. 여기서 고치면 기존 작업대에도 바로 반영됩니다.">🗂️ <b>보관함</b><select class="in plain" id="ld">'+savedOpts()+'</select>'
+  +(cx?'<span class="bxcur">열린 작업 <b>'+esc(cx.name)+'</b> <span data-bind="dirty">'+dirtyHtml()+'</span></span>':'<span class="bxcur">보관함에서 연 작업이 없습니다</span>')
+  +'<span class="bxsv"><input class="in tx" id="sn" placeholder="저장 이름" value="'+esc(cx?cx.name:(state.title||''))+'">'
+  +(cx?(ui.ovw?'<span class="bxconfirm">"'+esc(cx.name)+'"에 덮어쓸까요?</span><button class="btn pri" data-a="bover2">덮어쓰기</button><button class="btn" data-a="bcancel">취소</button>'
+     :'<button class="btn pri" data-a="bover" title="열린 보관함 항목에 덮어씁니다">💾 저장 (덮어쓰기)</button><button class="btn" data-a="save" title="보관함에 새 항목으로 저장합니다">📄 새로 저장</button>')
+   :'<button class="btn pri" data-a="save">💾 새로 저장</button>')}
 function betaTab(os){
  var i=bsel(),ix=incl(),mx=0,h,o=os[i],cx=curItem(),n=os.length,cols=Math.max(n,3),
   tw=330+ix.length*270,W=520+16+tw+48;   // 구성표 폭은 비교에 포함된 안 수만큼, 결과 카드 줄도 같은 폭
@@ -847,12 +926,7 @@ function betaTab(os){
   +'<div class="bxseg">'+CH_KEYS.map(function(c){return '<button class="'+(state.ch===c?'on':'')+'" data-a="bch" data-c="'+c+'">'+CH_IC[c]+' '+CH_NAME[c]+(BETA_CH[c]?' <span class="bxbeta">베타</span>':'')+'</button>'}).join('')+'</div>'
   +'</div>'
   +(BETA_CH[state.ch]?'<div class="bxwarn">⚠️ '+CH_NAME[state.ch]+' 채널은 베타입니다. 계산식을 실제 정산과 대조하기 전이라 결과는 참고용으로만 보세요.</div>':'')
-  +'<div class="bxsave" title="기존 화면과 같은 데이터입니다. 여기서 고치면 기존 작업대에도 바로 반영됩니다.">🗂️ <b>보관함</b><select class="in plain" id="ld">'+savedOpts()+'</select>'
-  +(cx?'<span class="bxcur">열린 작업 <b>'+esc(cx.name)+'</b> <span data-bind="dirty">'+dirtyHtml()+'</span></span>':'<span class="bxcur">보관함에서 연 작업이 없습니다</span>')
-  +'<span class="bxsv"><input class="in tx" id="sn" placeholder="저장 이름" value="'+esc(cx?cx.name:(state.title||''))+'">'
-  +(cx?(ui.ovw?'<span class="bxconfirm">"'+esc(cx.name)+'"에 덮어쓸까요?</span><button class="btn pri" data-a="bover2">덮어쓰기</button><button class="btn" data-a="bcancel">취소</button>'
-     :'<button class="btn pri" data-a="bover" title="열린 보관함 항목에 덮어씁니다">💾 저장 (덮어쓰기)</button><button class="btn" data-a="save" title="보관함에 새 항목으로 저장합니다">📄 새로 저장</button>')
-   :'<button class="btn pri" data-a="save">💾 새로 저장</button>')+'<button class="btn pexbtn" data-a="pexopen" title="이 안을 실적(beta) 탭으로 보내기">'+svgI('send')+' 실적으로 내보내기</button></span></div>'
+  +saveBar(cx)+'<button class="btn pexbtn" data-a="pexopen" title="이 안을 실적(beta) 탭으로 보내기">'+svgI('send')+' 실적으로 내보내기</button></span></div>'
   +(ui.pexp?pexpBox(os):'')
   +'<div class="bxboard'+(n>=4?' c4':'')+(n>=6?' c6':'')+'" id="capboard" style="--cols:'+cols+';--W:'+W+'px"><div class="bxcap nocap-only"><b>'+esc(state.title||'상품명 미입력')+'</b> '+CH_NAME[state.ch]+' / '+today()+'</div>';
  os.forEach(function(x,k){h+=bCard(k,x,mx)});
@@ -864,6 +938,67 @@ function betaTab(os){
   +card(i,o,os.length>1,true)
   +'<div class="bxnmrow" style="margin-top:12px"><span>메모</span></div><textarea class="in" data-p="memo" data-t="s" placeholder="IP·로열티 계약, 최근 실적">'+esc(state.memo)+'</textarea></div>'
   +cmpTable2(os,ix)+'</div></div>';
+ return h}
+
+// ---------- 손익 홈(beta): 애플 홈페이지 히어로형. 같은 state·계산 엔진 (손익계산과 실시간 연동) ----------
+var AP_N=['','한','두','세','네','다섯','여섯','일곱','여덟'];
+var AP_SEC={a:'판매 조건',b:'구성과 원가',c:'판관비',d:'방송 고정비',e:'물류·포장',g:'행사',f:'손익 내역'};
+function apComp(s){var c=s.comps.filter(function(x){return x.n||num(x.q)});if(!c.length)return '구성 미입력';
+ return c.map(function(x){return esc(String(x.n||'구성품').replace(/\s*\d+(\.\d+)?\s*(g|kg|ml|개|입)$/i,''))+(num(x.q)?' '+fmt(x.q):'')}).join(' + ')}
+function jo(t,a,b){var c=String(t).trim().slice(-1),k=c.charCodeAt(0);if(k>=0xAC00&&k<=0xD7A3)return t+((k-0xAC00)%28?a:b);if(/[0-9]/.test(c))return t+('2459'.indexOf(c)>=0?b:a);return t+a+'('+b+')'}
+function apMan(v){return Math.abs(v)>=10000?fmt(Math.round(v/10000))+'만원':fmt(v)+'원'}
+function apLead(os){var n=os.length,u=state.ch==='방송'||os[0].once?'세트당':'개당';
+ if(n===1){var o=os[0];return o.cm<0?u+' '+fmt(-o.cm)+'원 손해입니다. 아래에서 조건을 바꿔 보세요.':u+' 공헌이익 '+fmt(o.cm)+'원, CM '+pc(o.cmr,1)+'입니다.'}
+ var r=os.map(function(o,k){return k}).sort(function(x,y){return os[y].cm-os[x].cm}),b=r[0],d=os[b].cm-os[r[1]].cm;
+ if(os[b].cm<0)return (AP_N[n]||n)+' 가지 구성 모두 손해입니다. 판매 조건이나 원가를 바꿔 보세요.';
+ if(Math.round(d)===0)return (AP_N[n]||n)+' 가지 구성 중 '+esc(jo(nm(b),'과','와'))+' '+esc(nm(r[1]))+'의 '+u+' 공헌이익이 같습니다.';
+ return (AP_N[n]||n)+' 가지 구성 중 '+esc(jo(nm(b),'이','가'))+' '+u+' '+fmt(d)+'원 더 남깁니다.'}
+function apTiles(i,o){var s=state.sc[i],e=eff(s),bc=state.ch==='방송',dm=state.ch==='직매입',u=o.once?'세트':'개',nc=s.comps.filter(function(x){return x.n||num(x.p)||num(x.q)}).length;
+ var t=[['a','판매 조건',(dm?'판매가 · 마진율 · 발주 수량':bc?'채널 · 판매가 · 수수료 · 목표 수량 · 전환율':state.ch==='B2C'?'판매가 · 수수료 · 광고비율':'판매가 · 수수료'),fmt(o.price)+'원 · '+pc(e.commrate,0)],
+  ['b','구성과 원가','구성품 '+nc+'개 · 개당 중량 · 견적 단가',fmt(o.cost)+'원'+(o.weight>0?' · '+fmt(o.weight)+'g':'')],
+  ['c','판관비','프로모션 · 로열티 · 밴더',fmt(o.sga1)+'원/'+u]];
+ if(bc)t.push(['d','방송 고정비','거마비 · 요리팀 · 재료 · 판넬',fmt(o.fixtot)+'원/회']);
+ else t.push(['e',dm?'물류비':'물류·포장',dm?'물류비율 · 파렛트':'물류사 · 택배 · 포장 자재',fmt(o.logi)+'원/'+u]);
+ return t}
+function apSheet(i,o,os){var sec=ui.apsec,s=state.sc[i];
+ return '<div class="apbg nocap" data-a="apclose"></div><div class="apwrap nocap"><div class="apsheet" role="dialog" aria-label="'+AP_SEC[sec]+' 수정">'
+  +'<div class="apshh"><div class="apsht"><small>'+esc(nm(i))+'</small><b>'+AP_SEC[sec]+'</b></div>'
+  +'<div class="apshr">'+(o.once?'세트당':'개당')+' 공헌이익 <b class="'+(o.cm<0?'neg':'')+'">'+fmt(o.cm)+'원</b> · CM '+pc(o.cmr,1)+'</div><button class="apdone" data-a="apclose">완료</button></div>'
+  +'<div class="apshb" data-keep="apshb">'+(sec==='a'?'<div class="bxnmrow"><span>안 이름</span><input class="in tx" data-p="sc.'+i+'.name" data-t="s" data-nmph="'+i+'" placeholder="'+esc(nm(i))+'" value="'+esc(s.name)+'"></div>':'')
+  +'<div class="apsh" data-sec="'+sec+'">'+card(i,o,os.length>1,true)+'</div></div></div></div>'}
+function homeTab(os){
+ var i=bsel(),o=os[i],s=state.sc[i],n=os.length,cx=curItem(),c=state.ch==='방송'?chFind(s.chname):null,ey=[CH_NAME[state.ch]];
+ if(s.chname)ey.push(esc(c?c.n:s.chname));if(state.ch==='방송')ey.push(esc(s.btype||'라이브'));
+ var h='<div class="bx ap">'+pops()
+  +'<div class="apch">'+CH_KEYS.map(function(k){return '<button class="'+(state.ch===k?'on':'')+'" data-a="bch" data-c="'+k+'">'+CH_NAME[k]+(BETA_CH[k]?'<sup>베타</sup>':'')+'</button>'}).join('')+'</div>'
+  +(BETA_CH[state.ch]?'<div class="apwarn">'+CH_NAME[state.ch]+' 채널은 베타입니다. 실제 정산과 대조하기 전이라 결과는 참고용입니다.</div>':'')
+  +'<section class="aphero" id="aphero"><div class="apey">'+ey.join(' · ')+'</div>'
+  +'<input class="aptitle" data-p="title" data-t="s" value="'+esc(state.title)+'" placeholder="상품명 입력" aria-label="상품명">'
+  +'<p class="aplead">'+apLead(os)+'</p>'
+  +'<div class="apbtns nocap"><button class="apb pri" data-a="pexopen">실적으로 내보내기</button><button class="apb" data-a="addsc">+ 안 추가</button></div>'
+  +(ui.pexp?'<div class="appex nocap">'+pexpBox(os)+'</div>':'')
+  +'<div class="apcols n'+Math.min(n,6)+'">';
+ os.forEach(function(x,k){var isb=k===state.base;
+  h+='<div class="apcol'+(k===i?' sel':'')+'" data-a="bsel" data-i="'+k+'" title="눌러서 이 안을 아래에서 수정">'
+   +'<div class="apcn"><span data-bind="nm'+k+'">'+esc(nm(k))+'</span>'+(isb&&n>1?'<em>기준</em>':'')+'</div>'
+   +'<div class="apcs">'+apComp(state.sc[k])+'</div>'
+   +'<div class="apnum'+(x.cm<0?' neg':'')+'">'+fmt(x.cm)+'<small>원</small></div>'
+   +'<div class="apl1">'+(x.once?'세트당':'개당')+' 공헌이익 · CM '+pc(x.cmr,1)+'</div>'
+   +'<div class="apl2">'+[x.once?'1회 총 '+apMan(x.tcm):'',state.ch==='방송'&&x.bepo>0?'BEP '+fmt(x.bepo)+'개':'',x.rep?'2회차~ '+fmt(x.cm2)+'원':''].filter(Boolean).join(' · ')+'</div>'
+   +(isb||n<2?'':'<div class="apd '+(x.d.cm>=0?'pos':'neg')+'">기준 대비 '+sgn(x.d.cm)+'원</div>')+'</div>'});
+ h+='</div></section>'
+  +'<section class="apgray"><h2>무엇을 바꿔 볼까요?</h2>'
+  +(n>1?'<div class="apseg nocap">'+state.sc.map(function(x,k){return '<button class="'+(k===i?'on':'')+'" data-a="bsel" data-i="'+k+'">'+esc(nm(k))+'</button>'}).join('')+'</div>':'')
+  +'<div class="aptiles">';
+ apTiles(i,o).forEach(function(t){h+='<button class="aptile" data-a="apedit" data-s="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span><strong>'+t[3]+'</strong><i>수정하기 ›</i></button>'});
+ h+='</div><div class="aplinks nocap">'
+  +(state.ch==='방송'?'<button data-a="apedit" data-s="e">물류·포장 ›</button>':'')+(state.ch==='직매입'?'<button data-a="apedit" data-s="g">행사 ›</button>':'')
+  +'<button data-a="apedit" data-s="f">손익 내역 ›</button>'
+  +'<button data-a="bdup" data-i="'+i+'">'+esc(nm(i))+' 복제</button>'
+  +(i===state.base?'':'<button data-a="base" data-i="'+i+'">기준으로 지정</button>')
+  +(n>1?'<button class="neg" data-a="del" data-i="'+i+'">'+esc(nm(i))+' 삭제</button>':'')+'</div></section>'
+  +'<section class="apsave nocap">'+saveBar(cx)+'</span></div></section>'
+  +(ui.apsec?apSheet(i,o,os):'')+'</div>';
  return h}
 
 
@@ -1039,15 +1174,18 @@ function setTab(){
 function render(keep){
  var a=document.activeElement,k=null;
  if(keep&&a&&a.dataset&&a.dataset.p)k={p:a.dataset.p,v:a.value,s:a.selectionStart};
- var os=compute(),w=ui.tab==='work',bt=ui.tab==='beta',pf=ui.tab==='perf';
- var tabs=[['work','작업대','old'],['box','보관함','old'],['set','설정','old'],['beta','손익계산','beta'],['perf','실적','beta']];
+ var os=compute(),w=ui.tab==='work',bt=ui.tab==='beta',pf=ui.tab==='perf',hm=ui.tab==='home';
+ var tabs=[['beta','손익계산','beta'],['perf','실적','beta'],['home','손익 홈','beta'],['box','보관함','old'],['set','설정','old'],['work','작업대','old']];
  var h='<div class="top"><div class="brand"><b><svg class="wlogo" viewBox="106 106 538 538" aria-hidden="true"><g fill="currentColor"><circle cx="243.75" cy="243.75" r="127.5"/><circle cx="506.25" cy="243.75" r="127.5"/><circle cx="243.75" cy="506.25" r="127.5"/><circle cx="506.25" cy="506.25" r="127.5"/></g></svg>Works</b><small id="ver">v'+APP_VERSION+' · 업데이트 '+APP_UPDATED+'</small></div><nav class="tabs">'+tabs.map(function(t){return '<button class="tab'+(ui.tab===t[0]?' on':'')+(t[2]==='beta'?' tbeta':' told')+'" data-a="tab" data-t="'+t[0]+'" title="'+t[1]+' ('+t[2]+')">'+svgI(t[0])+'<span>'+t[1]+'</span><small>'+t[2]+'</small></button>'}).join('')+'</nav>'
   +(bt?'<span class="sp">'+ib('addsc','add','안 추가')+ib('cap','cam','표 캡처',' data-id="capboard" data-n="결과비교"')+ib('cap','table','비교 캡처',' data-id="capcmp" data-n="구성가격비교"')+ib('kakao','msg','카톡 요약')+'</span>':'')
+  +(hm?'<span class="sp">'+ib('cap','cam','화면 캡처',' data-id="aphero" data-n="손익홈"')+ib('kakao','msg','카톡 요약')+'</span>':'')
   +(pf?'<span class="sp">'+ib('padd','add','실적 추가')+ib('pxlsx','table','엑셀 변환')+'</span>':'')
   +(w?'<span class="sp">'+ib('addsc','add','안 추가')+ib('cap','cam','표 캡처',' data-id="capcards" data-n="시뮬레이션표"')+ib('cap','table','비교 캡처',' data-id="capcmp" data-n="구성가격비교"')+ib('kakao','msg','카톡 요약')+'</span>':'')+'</div>';
- h+=w?work(os):bt?betaTab(os):pf?perfTab():ui.tab==='box'?boxTab():setTab();
+ h+=w?work(os):bt?betaTab(os):hm?homeTab(os):pf?perfTab():ui.tab==='box'?boxTab():setTab();
  h+='<div class="lg"><span><i style="background:var(--y);border:1px solid var(--yb)"></i>직접 입력 ("예: ..."는 입력 안내)</span><span><i style="background:var(--sk);border:1px solid var(--skb)"></i>자동값 (비우면 자동, 입력하면 덮어씀)</span><span>글자만 있는 값은 자동 계산 결과</span><span style="margin-left:auto">v'+APP_VERSION+' · 자동 저장 (이 브라우저)</span></div>';
- document.getElementById('app').innerHTML=h;
+ var ks={};document.querySelectorAll('[data-keep]').forEach(function(x){ks[x.dataset.keep]=x.scrollTop});
+ document.getElementById('app').innerHTML=h;document.body.classList.toggle('aphome',hm);
+ document.querySelectorAll('[data-keep]').forEach(function(x){if(ks[x.dataset.keep])x.scrollTop=ks[x.dataset.keep]});
  if(k){var e=document.querySelector('[data-p="'+k.p+'"]');if(e){e.focus();if(e.tagName!=='SELECT'&&e.type!=='checkbox'){e.value=k.v;try{e.setSelectionRange(k.s,k.s)}catch(x){}}}}
  persist()}
 // 글자 입력칸은 화면을 다시 그리지 않고 이름 표시만 갱신 (한글 조합이 끊기지 않게)
@@ -1069,6 +1207,7 @@ function readVal(el){
  return v}
 function isTextField(el){return el.dataset.t==='s'&&el.tagName!=='SELECT'}
 var composing=false;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ui.apsec){ui.apsec=null;render()}});
 function liveFmt(el){                                          // 숫자칸: 입력하는 즉시 세 자리마다 쉼표 (커서 위치 유지)
  var v=el.value,pos=el.selectionStart,d=v.slice(0,pos).replace(/[^0-9]/g,'').length,neg=/^\s*-/.test(v),r=v.replace(/[^0-9.]/g,''),i=r.indexOf('.');
  if(r===''&&!neg)return;
@@ -1148,7 +1287,7 @@ function nowTs(){var d=new Date();return today()+' '+('0'+d.getHours()).slice(-2
 function openSaved(x){if(!x.id)x.id=newId();applySnap(x.data);state.cur=x.id;markClean()}
 function dirtyHtml(){var cx=curItem();if(!cx)return '';return isDirty()?'<i class="bxdirty">● 수정됨 (저장 안 됨)</i>':'<i class="bxclean">저장됨</i>'}
 function snapshot(){return clone({cmt:state.cmt||'',ch:state.ch,title:state.title,memo:state.memo,base:state.base,info:state.info,sc:state.sc})}
-function applySnap(d){state.cmt=d.cmt||'';state.ch=d.ch==='미리주문'?'B2C':d.ch;state.title=d.title;state.memo=d.memo||'';state.base=d.base||0;var ad=adopt({base:state.base,sc:d.sc,info:d.info});state.info=ad.info;state.sc=ad.sc;if(ui.tab!=='beta')ui.tab='work';ui.kakao='';ui.msg='';ui.bsel=state.base}
+function applySnap(d){state.cmt=d.cmt||'';state.ch=d.ch==='미리주문'?'B2C':d.ch;state.title=d.title;state.memo=d.memo||'';state.base=d.base||0;var ad=adopt({base:state.base,sc:d.sc,info:d.info});state.info=ad.info;state.sc=ad.sc;if(ui.tab!=='beta'&&ui.tab!=='home'&&ui.tab!=='work')ui.tab='beta';ui.kakao='';ui.msg='';ui.bsel=state.base}
 
 app.addEventListener('click',function(e){
  var b=e.target.closest('[data-a]');
@@ -1174,7 +1313,9 @@ app.addEventListener('click',function(e){
  else if(a==='chset'){state.sc[i].chname=b.dataset.c;var ct=chType(chFind(b.dataset.c));if(ct)state.sc[i].btype=ct;ui.chpick=null}
  else if(a==='bfix'){var ct2=chType(chFind(state.sc[i].chname));if(ct2)state.sc[i].btype=ct2}
  else if(a==='btoggle'){state.sc[i].btype=state.sc[i].btype==='데이터'?'라이브':'데이터'}
- else if(a==='tab'){ui.tab=b.dataset.t;ui.kakao='';ui.chpick=null}
+ else if(a==='tab'){ui.tab=b.dataset.t;ui.kakao='';ui.chpick=null;ui.apsec=null}
+ else if(a==='apedit'){ui.apsec=b.dataset.s;ui.open['c'+bsel()+'_'+ui.apsec]=true}
+ else if(a==='apclose'){ui.apsec=null}
  else if(a==='addsc'){var cb=clone(state.sc[state.base]);cb.name='';cb.exc=0;state.sc.push(cb);ui.bsel=state.sc.length-1}
  else if(a==='bsel'){if(e.target.closest('input,select,button:not([data-a=bsel]),label'))return;if(ui.bsel===i)return;ui.bsel=i}
  else if(a==='bch'){state.ch=b.dataset.c}
@@ -1202,7 +1343,7 @@ app.addEventListener('click',function(e){
  else if(a==='delsaved'){if(state.saved[i]&&state.saved[i].id&&state.saved[i].id===state.cur)state.cur=null;state.saved.splice(i,1)}
  else if(a==='export'){var bl=new Blob([JSON.stringify(state)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='손익시뮬레이터_백업_'+today()+'.json';l.click();ui.msg='내보냈습니다.'}
  else if(a==='import'){document.getElementById('imp').click();return}
- else if(a==='blank'){state.sc=[newSc()];state.info=newInfo();state.base=0;state.ch='방송';state.title='';state.memo='';if(ui.tab!=='beta')ui.tab='work';ui.bsel=0;state.cur=null}
+ else if(a==='blank'){state.sc=[newSc()];state.info=newInfo();state.base=0;state.ch='방송';state.title='';state.memo='';if(ui.tab!=='beta'&&ui.tab!=='home'&&ui.tab!=='work')ui.tab='beta';ui.bsel=0;state.cur=null}
  else if(a==='addv'){var vs=state.ST.vendors,cv=clone(vs[Math.min(ui.vi||0,vs.length-1)]);cv.id='v'+Date.now();cv.name=cv.name+' 복사';vs.push(cv);ui.vi=vs.length-1}
  else if(a==='delv'){var vl=state.ST.vendors;if(vl.length>1){vl.splice(ui.vi||0,1);ui.vi=0}}
  else if(a==='ghpush'){ghPush(false);return}
