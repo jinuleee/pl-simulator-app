@@ -341,14 +341,14 @@ body.aphome .top .ib .ico{display:none}body.aphome .top .ib:hover{text-decoratio
 .apb{border-color:var(--apbl);color:var(--aplk)}
 .apshh,.apsheet{color:var(--aptx)}.apsht small,.apshr{color:var(--aptx2)}.apshr b{color:var(--aptx)}.apshr b.neg{color:var(--apneg)}
 /* 손익 홈 채널 선택: 로고는 Works 로고처럼 모노톤, 옆에 라이브/데이터 글자 */
-.ap .chlg{filter:grayscale(1) contrast(1.15)}
+.ap .chlg{filter:grayscale(1) contrast(1.15)}.ap .chlg.chbx{filter:grayscale(1) brightness(.7) contrast(1.8)}
 .ap .chbtn.lg{min-width:0;gap:10px;background:var(--apbg)}
-.ap .chp{align-items:center}.ap .chp .bt,.ap .chp .bt.l,.ap .chp .bt.d{margin:0;line-height:1;background:none;padding:0 2px;font-size:14px;font-weight:600;border-radius:0}
+.ap .chp{align-items:flex-end}.ap .chbtn.lg{align-items:flex-end;padding-bottom:7px}.ap .chp .bt,.ap .chp .bt.l,.ap .chp .bt.d{margin:0 0 8px;line-height:1;background:none;padding:0 1px;font-size:7px;font-weight:600;border-radius:0}
 .ap .chp .bt.l{color:var(--aplk)}.ap .chp .bt.d{color:var(--apor)}.ap .chp .bt.warn{color:var(--apneg)}
 .ap .chopt{flex-direction:row;height:52px;background:var(--apbg);border-color:var(--apln)}
 .ap .chopt.on{border-color:var(--aptx);box-shadow:0 0 0 1px var(--aptx)}.ap .chopt:hover{border-color:var(--aptx2)}
-.cho2{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;max-width:100%}.cho2 img{flex-shrink:1;min-width:0;object-fit:contain}
-.cho2 em{flex-shrink:0;font-style:normal;font-size:12.5px;font-weight:600}.cho2 em.l{color:var(--aplk)}.cho2 em.d{color:var(--apor)}
+.cho2{display:inline-flex;align-items:flex-end;gap:4px;white-space:nowrap;max-width:100%}.cho2 img{flex-shrink:1;min-width:0;object-fit:contain}
+.cho2 em{flex-shrink:0;font-style:normal;font-size:6.5px;line-height:1;font-weight:600}.cho2 em.l{color:var(--aplk)}.cho2 em.d{color:var(--apor)}
 .ap .chpop{background:var(--apbg);border-color:var(--apln);border-radius:18px;color:var(--aptx)}
 @media(max-width:640px){body.aphome .top .brand{display:none}body.aphome .tab{padding:0 8px}body.aphome .top .sp{margin:0;width:100%;justify-content:center}}
 </style>
@@ -357,7 +357,7 @@ body.aphome .top .ib .ico{display:none}body.aphome .top .ib:hover{text-decoratio
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-/*VERSION*/var APP_VERSION='1.0030.1',APP_UPDATED='2026-12-08 10:24';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
+/*VERSION*/var APP_VERSION='1.0030.2',APP_UPDATED='2026-12-08 10:33';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
 /*ENGINE_START*/
 // 손익 계산 엔진 (화면과 분리. test_engine.js가 이 구간만 꺼내 예시 값과 대조)
 var ROY_BASES=['판매가(VAT포함)','매출(VAT제외)','공급가','원가합계','구성품1원가'];
@@ -700,9 +700,10 @@ var COMM={'방송':'채널 수수료율','B2C':'마켓 수수료율','직매입'
 function chType(c){return c&&c.t==='D'?'데이터':c&&c.t==='L'?'라이브':''}   // 채널별 방송 형태 (t: L 라이브 / D 데이터)
 function chNorm(t){return String(t||'').replace(/\s+/g,'').toUpperCase()}
 function chFind(name){var t=chNorm(name);if(!t)return null;for(var k=0;k<CHLOGOS.length;k++){var c=CHLOGOS[k];if(chNorm(c.n)===t)return c;for(var j=0;j<c.al.length;j++)if(chNorm(c.al[j])===t)return c}return null}
+var CHBOX={hmall:1,hmallplus:1,immall:1,ssgshop:1};   // 색 상자 안에 흰 글자인 로고: 모노톤에서 진한 회색으로 보정
 var CHSZ={chlg:[680,9,17],sm:[520,8,15],opt:[844,10,19.5]};   // [면적 기준, 최소 높이, 최대 높이] px
 function chLogo(c,cls,sz){if(!(c&&c.src))return '';var z=CHSZ[sz||'chlg'],a=(c.w||160)/40,h=Math.max(z[1],Math.min(z[2],Math.sqrt(z[0]/a)));
- return '<img class="'+(cls||'chlg')+'" src="'+c.src+'" alt="'+esc(c.n)+'" style="height:'+h.toFixed(1)+'px">'}
+ return '<img class="'+(cls||'chlg')+(CHBOX[c.k]?' chbx':'')+'" src="'+c.src+'" alt="'+esc(c.n)+'" style="height:'+h.toFixed(1)+'px">'}
 function chPick(i,s,P){
  var c=chFind(s.chname),open=ui.chpick===i,hm=ui.tab==='home';   // 손익 홈: 채널 이름 없이 로고(모노톤) + 방송 형태 글자
  var h='<div class="chp"><button class="chbtn'+(c&&c.src?' lg':'')+'" data-a="chopen" data-i="'+i+'" title="방송 채널 선택">'
