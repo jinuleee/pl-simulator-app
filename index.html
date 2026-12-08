@@ -256,8 +256,8 @@ textarea.in{width:100%;text-align:left;padding:8px;height:86px;resize:vertical}
 @media(prefers-color-scheme:dark){.wlogo{color:#f4f4f5}}
 
 /* ---------- 손익 홈 (애플 히어로형) ---------- */
-body.aphome{--apbg:#fff;--apg:#f5f5f7;--aptx:#1d1d1f;--aptx2:#6e6e73;--aptx3:#86868b;--apbl:#0071e3;--apor:#b64400;--apln:#d2d2d7;--apneg:#d70015;--appos:#248a3d;background:var(--apbg)}
-@media(prefers-color-scheme:dark){body.aphome{--apbg:#000;--apg:#161617;--aptx:#f5f5f7;--aptx2:#a1a1a6;--aptx3:#86868b;--apbl:#2997ff;--apor:#ff9f45;--apln:#424245;--apneg:#ff6961;--appos:#30d158}}
+body.aphome{--apbg:#fff;--apg:#f5f5f7;--aptx:#1d1d1f;--aptx2:#6e6e73;--aptx3:#86868b;--apbl:#0071e3;--aplk:#0066cc;--apor:#b64400;--apln:#d2d2d7;--apnav:#333336;--apneg:#e30000;--appos:#008009;background:var(--apbg)}
+@media(prefers-color-scheme:dark){body.aphome{--apbg:#000;--apg:#161617;--aptx:#f5f5f7;--aptx2:#a1a1a6;--aptx3:#86868b;--apbl:#0071e3;--aplk:#2997ff;--apor:#ff791b;--apln:#424245;--apnav:#e8e8ed;--apneg:#ff453a;--appos:#30d158}}
 body.aphome .top{background:var(--apbg);border-bottom-color:transparent}
 body.aphome #app>.lg{display:none}
 .ap{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;color:var(--aptx);background:var(--apbg);padding:0;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
@@ -326,13 +326,38 @@ body.aphome #app>.lg{display:none}
 .apsh .sx>.bd{padding:0}
 @media(max-width:900px){.aptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.apcols.n4,.apcols.n5,.apcols.n6{--n:2;row-gap:8px}.apcols.n4 .apcol:nth-child(odd),.apcols.n5 .apcol:nth-child(odd),.apcols.n6 .apcol:nth-child(odd){border-left:0}}
 @media(max-width:620px){.aphero{padding:32px 16px 48px}.apcols{--n:1!important;margin-top:36px}.apcol{border-left:0;border-top:1px solid var(--apln)}.apcol:first-child{border-top:0}.aptiles{grid-template-columns:1fr}.aptile{min-height:0}.apgray{padding:48px 16px}.apbtns{flex-wrap:wrap}.apshh{flex-wrap:wrap}.apshr{order:3;width:100%;text-align:left;margin:0}.apwrap{padding:10px}}
+
+/* 손익 홈: 애플식 상단 (아이콘·태그 없이 글자만, 가운데) + 링크 색 */
+body.aphome .top{justify-content:center;min-height:48px;gap:0;background:var(--apbg);border-bottom:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,sans-serif}
+body.aphome .top .brand{margin-right:36px}body.aphome .top .brand small{display:none}body.aphome .top .brand b{color:var(--aptx);font-size:17px;font-weight:600}
+body.aphome .wlogo{color:var(--aptx)}
+body.aphome .tab,body.aphome .tab.tbeta,body.aphome .tab.told{background:none!important;color:var(--apnav);font-weight:400;font-size:13px;padding:0 15px;height:44px;opacity:.88;letter-spacing:-.01em}
+body.aphome .tab:hover{opacity:1;color:var(--aptx)}body.aphome .tab.on{font-weight:600;opacity:1;color:var(--aptx)}
+body.aphome .tab .ico,body.aphome .tab small{display:none!important}
+body.aphome .top .sp{margin-left:28px;gap:14px}
+body.aphome .top .ib{border:0;background:none;height:auto;padding:0;font-weight:400;font-size:13px;color:var(--aplk)}
+body.aphome .top .ib .ico{display:none}body.aphome .top .ib:hover{text-decoration:underline}
+.aplinks button,.aptile i{color:var(--aplk)}
+.apb{border-color:var(--apbl);color:var(--aplk)}
+.apshh,.apsheet{color:var(--aptx)}.apsht small,.apshr{color:var(--aptx2)}.apshr b{color:var(--aptx)}.apshr b.neg{color:var(--apneg)}
+/* 손익 홈 채널 선택: 로고는 Works 로고처럼 모노톤, 옆에 라이브/데이터 글자 */
+.ap .chlg{filter:grayscale(1) contrast(1.15)}
+.ap .chbtn.lg{min-width:0;gap:10px;background:var(--apbg)}
+.ap .chp{align-items:center}.ap .chp .bt,.ap .chp .bt.l,.ap .chp .bt.d{margin:0;line-height:1;background:none;padding:0 2px;font-size:14px;font-weight:600;border-radius:0}
+.ap .chp .bt.l{color:var(--aplk)}.ap .chp .bt.d{color:var(--apor)}.ap .chp .bt.warn{color:var(--apneg)}
+.ap .chopt{flex-direction:row;height:52px;background:var(--apbg);border-color:var(--apln)}
+.ap .chopt.on{border-color:var(--aptx);box-shadow:0 0 0 1px var(--aptx)}.ap .chopt:hover{border-color:var(--aptx2)}
+.cho2{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;max-width:100%}.cho2 img{flex-shrink:1;min-width:0;object-fit:contain}
+.cho2 em{flex-shrink:0;font-style:normal;font-size:12.5px;font-weight:600}.cho2 em.l{color:var(--aplk)}.cho2 em.d{color:var(--apor)}
+.ap .chpop{background:var(--apbg);border-color:var(--apln);border-radius:18px;color:var(--aptx)}
+@media(max-width:640px){body.aphome .top .brand{display:none}body.aphome .tab{padding:0 8px}body.aphome .top .sp{margin:0;width:100%;justify-content:center}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-/*VERSION*/var APP_VERSION='1.0030.0',APP_UPDATED='2026-12-08 10:19';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
+/*VERSION*/var APP_VERSION='1.0030.1',APP_UPDATED='2026-12-08 10:24';   // tools/release.py가 올릴 때마다 갱신 (형식: 주요.세밀(4자리).빌드, 시각은 한국시간)
 /*ENGINE_START*/
 // 손익 계산 엔진 (화면과 분리. test_engine.js가 이 구간만 꺼내 예시 값과 대조)
 var ROY_BASES=['판매가(VAT포함)','매출(VAT제외)','공급가','원가합계','구성품1원가'];
@@ -679,16 +704,16 @@ var CHSZ={chlg:[680,9,17],sm:[520,8,15],opt:[844,10,19.5]};   // [면적 기준,
 function chLogo(c,cls,sz){if(!(c&&c.src))return '';var z=CHSZ[sz||'chlg'],a=(c.w||160)/40,h=Math.max(z[1],Math.min(z[2],Math.sqrt(z[0]/a)));
  return '<img class="'+(cls||'chlg')+'" src="'+c.src+'" alt="'+esc(c.n)+'" style="height:'+h.toFixed(1)+'px">'}
 function chPick(i,s,P){
- var c=chFind(s.chname),open=ui.chpick===i;
+ var c=chFind(s.chname),open=ui.chpick===i,hm=ui.tab==='home';   // 손익 홈: 채널 이름 없이 로고(모노톤) + 방송 형태 글자
  var h='<div class="chp"><button class="chbtn'+(c&&c.src?' lg':'')+'" data-a="chopen" data-i="'+i+'" title="방송 채널 선택">'
-  +(c?chLogo(c)+'<span class="chn">'+esc(c.n)+'</span>':'<span class="'+(s.chname?'':'ph')+'">'+(s.chname?esc(s.chname):'채널 선택')+'</span>')
+  +(c?chLogo(c)+(hm&&c.src?'':'<span class="chn">'+esc(c.n)+'</span>'):'<span class="'+(s.chname?'':'ph')+'">'+(s.chname?esc(s.chname):'채널 선택')+'</span>')
   +'<i class="nocap">▾</i></button>';
  var ct=chType(c),bt=s.btype||'라이브';
  h+=ct?(ct===bt?'<span class="bt '+(bt==='데이터'?'d':'l')+'" title="채널에 따라 자동 지정">'+bt+'</span>'
    :'<button class="bt warn" data-a="bfix" data-i="'+i+'" title="이 채널은 '+ct+' 방송입니다. 누르면 '+ct+'로 맞춥니다">'+bt+' → '+ct+'</button>')
   :'<button class="bt '+(bt==='데이터'?'d':'l')+' tg" data-a="btoggle" data-i="'+i+'" title="목록에 없는 채널: 눌러서 라이브/데이터 전환">'+bt+' ⇄</button>';
  if(open){h+='<div class="chbg nocap"></div><div class="chpop nocap" role="dialog" aria-label="방송 채널 선택"><div class="chph"><b>방송 채널 선택</b><button class="chx" data-a="chopen" data-i="'+i+'" title="닫기">✕</button></div><div class="chgrid">';
-  CHLOGOS.forEach(function(x){h+='<button class="chopt'+(c===x?' on':'')+'" data-a="chset" data-i="'+i+'" data-c="'+esc(x.n)+'">'+(x.src?chLogo(x,'chlg','opt'):'')+'<small>'+esc(x.n)+' <em class="'+(x.t==='D'?'d':'l')+'">'+chType(x)+'</em></small></button>'});
+  CHLOGOS.forEach(function(x){h+='<button class="chopt'+(c===x?' on':'')+'" data-a="chset" data-i="'+i+'" data-c="'+esc(x.n)+'" title="'+esc(x.n)+'">'+(hm&&x.src?'<span class="cho2">'+chLogo(x,'chlg','chlg')+'<em class="'+(x.t==='D'?'d':'l')+'">'+chType(x)+'</em></span>':(x.src?chLogo(x,'chlg','opt'):'')+'<small>'+esc(x.n)+' <em class="'+(x.t==='D'?'d':'l')+'">'+chType(x)+'</em></small>')+'</button>'});
   h+='</div><div class="choth"><span>목록에 없는 채널은 직접 입력</span>'+TX(P+'chname',s.chname,'예: 채널명')+'</div></div>'}
  return h+'</div>'}
 var CHPH={'방송':'예: 채널 가','B2C':'예: 네이버 스마트스토어','직매입':'예: 대형마트 A','공구':'예: 공동구매 채널'};
