@@ -370,11 +370,11 @@ var PACK={'냉동':[[0,'작업료'],[1,'아이스박스'],[4,'포장재'],[5,'�
 var PLT_ITEMS=[['recv','입고 (파렛트당)'],['send','출고 (파렛트당)'],['pick','피킹·전표발행 (파렛트당)'],['piece','개별 피킹 (박스당)'],['sticker','스티커 부착 (박스당)'],['trunk','운송비 (차량 1회당)'],['load','상하차 (차량 1회당)']];
 var LMODES=[['rate','비율 (공급가 기준)'],['plt','직납 상세 (파렛트)']];
 // 물류사 견적 기본값 (물류사 가). 현재는 예시 블록에서 가져온 임시값 - 실제 견적을 받으면 설정 탭에서 교체
-var DEF_ST={vat:1.1,conv:0.85,dmlog:0.08,dmlog2:0.06,vendors:[{id:'pj',name:'물류사 가',ship:2400,stor:0.012,
- pack:{'냉동':[[1000,1],[850,1],[0,0],[0,0],[0,0],[100,2],[100,1],[600,1],[50,0]],
-       '상온':[[1000,1],[0,0],[0,0],[1000,1],[0,0],[0,0],[0,0],[0,0],[50,0]]},
- plt:{recv:3000,send:3000,pick:3000,piece:250,sticker:80,trunk:300000,load:30000},
- note:'임시값'}]};
+var DEF_ST={vat:1.1,conv:0.85,dmlog:0.07,dmlog2:0.05,vendors:[{id:'pj',name:'물류사 가',ship:2800,stor:0.01,
+ pack:{'냉동':[[900,1],[700,1],[0,0],[0,0],[0,0],[80,2],[120,1],[500,1],[40,0]],
+       '상온':[[900,1],[0,0],[0,0],[800,1],[0,0],[0,0],[0,0],[0,0],[40,0]]},
+ plt:{recv:3000,send:3000,pick:3000,piece:250,sticker:80,trunk:280000,load:25000},
+ note:'가상값'}]};
 function num(x){x=parseFloat(x);return isNaN(x)?0:x}
 function isNil(v){return v===null||v===undefined||v===''}
 function newComp(){return {n:'',p:null,q:null,w:null}}   // 이름, 단가(견적), 수량, 내용량(g, 1개당). 비워 두면 placeholder(예: ...)가 보임
@@ -465,15 +465,15 @@ function mk(o){var s=newSc(),k;for(k in o)s[k]=o[k];return s}
 function R(n,b,x,r){return {n:n,b:b,x:x,r:r}}
 var NOR=R('','',1,0);
 var EX=[
- {id:'g1',ch:'방송',exp:7098.936364,title:'김 세트',sc:mk({name:'1안 김 원가 1,950원',chname:'채널 가',price:70900,commrate:0.35,target:3800,tax:'과세',temp:'상온',comps:C([['캔 김 30g (부자재 포함)',1950,16,30]]),roy:[R('IP 가','원가합계',1,0.027),NOR,R('밴더','공급가',1,0.018)],fix:{vcr:0,gma:0,cook:300000,mat:200000,panel:90000,fetc:0}})},
- {id:'g2',ch:'방송',exp:5034.136364,title:'김 세트',sc:mk({name:'2안 원가 2,100원·박스 600원',chname:'채널 가',price:70900,commrate:0.35,target:3800,tax:'과세',temp:'상온',comps:C([['캔 김 30g (부자재 포함)',2100,16,30]]),roy:[R('IP 가','원가합계',1,0.027),NOR,R('밴더','공급가',1,0.018)],fix:{vcr:0,gma:0,cook:300000,mat:200000,panel:90000,fetc:0},iov:{3:{p:600}}})},
- {id:'jb',ch:'방송',exp:9966.596364,title:'셀럽 가 족발',sc:mk({name:'족발 / 채널 다 (데이터)',btype:'데이터',chname:'채널 다',price:60900,commrate:0.36,target:2100,tax:'과세',temp:'냉동',comps:C([['순살 족발 200G',2700,6,200],['미니족 250G',2700,2,250]]),roy:[R('셀럽 가','공급가',1,0.0225),NOR,R('에이전시','공급가',1,0.009)],fix:{vcr:0,gma:4000000,cook:700000,mat:200000,panel:90000,fetc:0}})},
- {id:'hu',ch:'방송',exp:15716.272727,title:'예시 갈비+사리',sc:mk({name:'갈비7+감자사리3 / 채널 나',chname:'채널 나',price:140000,commrate:0.34,target:2100,tax:'과세',temp:'냉동',comps:C([['갈비 300G',8000,7,300],['감자사리면 180G',800,3,180]]),ars:5000,roy:[R('IP 나','판매가(VAT포함)',0.6,0.036),NOR,R('밴더','공급가',1,0.018)],fix:{vcr:0,gma:1500000,cook:1000000,mat:200000,panel:90000,fetc:0},iov:{1:{p:1110},5:{p:114},7:{p:637}}})},
- {id:'cb',ch:'방송',exp:7502.74,title:'IP 다 굴비',sc:mk({name:'굴비 / 채널 라 (데이터)',btype:'데이터',chname:'채널 라',price:65900,commrate:0.3,target:1500,tax:'면세',temp:'냉동',comps:C([['굴비 120G * 8미',30900,1,960],['사은품',100,8,0]]),roy:[R('IP 다','원가합계',1,0.0477),NOR,R('에이전시','공급가',1,0.009)],fix:{vcr:0,gma:0,cook:1100000,mat:200000,panel:90000,fetc:0},shipq:1,iov:{0:{p:0},1:{p:1400,q:1},4:{p:150,q:8},5:{q:0},6:{q:0},7:{q:0}}})},
- {id:'yg',ch:'공구',exp:8284,title:'예시 야채찜',sc:mk({name:'야채찜 / 공구',chname:'공동구매',price:60900,commrate:0.24,tax:'면세',temp:'냉동',comps:C([['야채찜 230G',2200,15,230]]),iov:{0:{p:850}}})},
- {id:'ym',ch:'B2C',exp:7262,title:'예시 야채찜',sc:mk({name:'야채찜 / 채널 나 미리주문',chname:'채널 나',price:40900,commrate:0.32,tax:'면세',temp:'냉동',comps:C([['야채찜 230G',2200,7,230]])})},
- {id:'dm',ch:'직매입',exp:-664.325,title:'직매입 예시 (스테이크 150g)',sc:mk({name:'직매입 1팩 19,900원 (원가 +5.3%)',chname:'채널 마진 42%',price:20900,commrate:0.41,target:1100,tax:'과세',temp:'냉동',comps:C([['스테이크 150g',10425,1,150]]),markup:0.053,prom:0.15})},
- {id:'bc',ch:'B2C',exp:2385.209091,title:'B2C 예시 (부대찌개 네이버)',sc:mk({name:'네이버 1팩 9,900원',chname:'네이버',price:10900,commrate:0.0563,tax:'과세',temp:'냉동',comps:C([['부대찌개 600g',2350,1,600]]),shipp:4616,iov:{0:{q:0},1:{q:0},5:{q:0},6:{q:0},7:{q:0},8:{q:0}}})}
+ {id:'g1',ch:'방송',exp:10948.227273,title:'김 세트',sc:mk({name:'1안 김 원가 1,500원',chname:'채널 가',price:49900,commrate:0.3,target:3000,tax:'과세',temp:'상온',comps:C([['캔 김 30g (부자재 포함)',1500,12,30]]),roy:[R('IP 가','원가합계',1,0.035),NOR,R('밴더','공급가',1,0.015)],fix:{vcr:0,gma:0,cook:250000,mat:150000,panel:80000,fetc:0}})},
+ {id:'g2',ch:'방송',exp:9385.227273,title:'김 세트',sc:mk({name:'2안 원가 1,650원·박스 500원',chname:'채널 가',price:49900,commrate:0.3,target:3000,tax:'과세',temp:'상온',comps:C([['캔 김 30g (부자재 포함)',1650,12,30]]),roy:[R('IP 가','원가합계',1,0.035),NOR,R('밴더','공급가',1,0.015)],fix:{vcr:0,gma:0,cook:250000,mat:150000,panel:80000,fetc:0},iov:{3:{p:500}}})},
+ {id:'jb',ch:'방송',exp:13007.1,title:'셀럽 가 족발',sc:mk({name:'족발 / 채널 다 (데이터)',btype:'데이터',chname:'채널 다',price:54900,commrate:0.34,target:1800,tax:'과세',temp:'냉동',comps:C([['순살 족발 200G',2300,5,200],['미니족 250G',2450,2,250]]),roy:[R('셀럽 가','공급가',1,0.02),NOR,R('에이전시','공급가',1,0.015)],fix:{vcr:0,gma:2500000,cook:500000,mat:150000,panel:80000,fetc:0}})},
+ {id:'hu',ch:'방송',exp:25198.318182,title:'예시 갈비+사리',sc:mk({name:'갈비6+감자사리3 / 채널 나',chname:'채널 나',price:119000,commrate:0.29,target:1600,tax:'과세',temp:'냉동',comps:C([['갈비 300G',6900,6,300],['감자사리면 180G',700,3,180]]),ars:3000,roy:[R('IP 나','판매가(VAT포함)',0.5,0.05),NOR,R('밴더','공급가',1,0.015)],fix:{vcr:0,gma:1200000,cook:800000,mat:150000,panel:80000,fetc:0},iov:{1:{p:900},5:{p:100},7:{p:500}}})},
+ {id:'cb',ch:'방송',exp:20552.02,title:'IP 다 굴비',sc:mk({name:'굴비 / 채널 라 (데이터)',btype:'데이터',chname:'채널 라',price:79900,commrate:0.32,target:1200,tax:'면세',temp:'냉동',comps:C([['굴비 100G * 8미',26000,1,800],['사은품',150,6,0]]),roy:[R('IP 다','원가합계',1,0.05),NOR,R('에이전시','공급가',1,0.015)],fix:{vcr:0,gma:0,cook:900000,mat:150000,panel:80000,fetc:0},shipq:1,iov:{0:{p:0},1:{p:1200,q:1},4:{p:120,q:6},5:{q:0},6:{q:0},7:{q:0}}})},
+ {id:'yg',ch:'공구',exp:7342,title:'예시 야채찜',sc:mk({name:'야채찜 / 공구',chname:'공동구매',price:49900,commrate:0.22,tax:'면세',temp:'냉동',comps:C([['야채찜 230G',1900,14,230]]),iov:{0:{p:700}}})},
+ {id:'ym',ch:'B2C',exp:7850,title:'예시 야채찜',sc:mk({name:'야채찜 / 채널 나 미리주문',chname:'채널 나',price:34900,commrate:0.3,tax:'면세',temp:'냉동',comps:C([['야채찜 230G',1900,6,230]])})},
+ {id:'dm',ch:'직매입',exp:-175.818182,title:'직매입 예시 (스테이크 150g)',sc:mk({name:'직매입 1팩 17,900원 (원가 +4%)',chname:'채널 마진 40%',price:17900,commrate:0.4,target:800,tax:'과세',temp:'냉동',comps:C([['스테이크 150g',8900,1,150]]),markup:0.04,prom:0.1})},
+ {id:'bc',ch:'B2C',exp:1495.909091,title:'B2C 예시 (부대찌개 네이버)',sc:mk({name:'네이버 1팩 8,900원',chname:'네이버',price:8900,commrate:0.055,tax:'과세',temp:'냉동',comps:C([['부대찌개 500g',2250,1,500]]),shipp:3900,iov:{0:{q:0},1:{q:0},5:{q:0},6:{q:0},7:{q:0},8:{q:0}}})}
 ];
 function selfTest(ST){
  ST=ST||DEF_ST;var out=[];
@@ -641,7 +641,7 @@ function SEL(p,v,opts,cls,first,labels){
  opts.forEach(function(o,i){h+='<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(labels?labels[i]:o)+'</option>'});
  return h+'</select>'}
 function RS(l,v,cls,k){return '<div class="res'+(k?' k':'')+'"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b></div>'}
-// 안 이름: 직접 쓰면 그 이름, 비워 두면 구성(견적 원가) 입력값으로 자동 생성 (예: "1안 갈비 x3 + 감자사리면 x1 · 원가 24,800원")
+// 안 이름: 직접 쓰면 그 이름, 비워 두면 구성(견적 원가) 입력값으로 자동 생성 (예: "1안 갈비 x3 + 감자사리면 x1 · 원가 21,400원")
 function autoName(i,noCost){
  var s=state.sc[i],list=s.comps.filter(function(c){return c.n||num(c.p)||num(c.q)}),cost=0;
  s.comps.forEach(function(c){cost+=num(c.p)*num(c.q)});cost*=1+num(s.markup);
